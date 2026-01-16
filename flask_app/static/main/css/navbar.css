@@ -1,0 +1,78 @@
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(1vh + 6px) 4vw;
+  background: #fffffff2;
+  border-bottom: 1px solid #0000000f;
+  position: relative;
+}
+
+.nav-left {
+  font-weight: 700;
+  font-size: clamp(1rem, 1.6vh + 0.2rem, 1.35rem);
+  color: #0b3b66;
+}
+
+.nav-right {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.nav-right a {
+  text-decoration: none;
+  color: #0b3b66;
+  opacity: 0.85;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.nav-right a:hover { 
+  opacity: .6; 
+}
+
+.linkedin-icon { 
+  width: 22px; 
+  height: 22px; 
+}
+
+.menu-button {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 1.15rem;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  width: 200px;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #fffffff2;
+  border: 1px solid #0000000f;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.mobile-menu.open {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 650px) {
+  .nav-right {
+    display: none;
+  }
+
+  .menu-button {
+    display: block;
+  }
+}

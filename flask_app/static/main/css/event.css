@@ -1,0 +1,88 @@
+.mode-select-container {
+    margin-top: 20px;
+}
+
+.availability-header {
+    margin-top: 20px;
+}
+
+.grid {
+    display: grid;
+    border: 1px solid #666;
+    grid-auto-rows: 30px;
+}
+
+/* Use a CSS custom property set on the element to determine number of day columns.
+   The template sets `--days: {{ days|length }}` on the #grid element. */
+#grid {
+    grid-template-columns: 120px repeat(var(--days, 1), 80px);
+}
+
+.header,
+.corner,
+.time-label {
+    border: 1px solid #999;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f4f4;
+}
+
+.time-label {
+    /* left-most column for time labels */
+    height: 30px;
+}
+
+.cell {
+    border: 1px solid #aaa;
+    width: 80px;
+    height: 30px;
+    cursor: pointer;
+}
+
+/* Mode indicator (dropdown visual) */
+.mode-select-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mode-indicator {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid #ccc;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.mode-indicator.available {
+    background-color: #9eff9e;
+    border-color: #66cc66;
+}
+.mode-indicator.maybe {
+    background-color: #fff89e;
+    border-color: #e6d854;
+}
+.mode-indicator.unavailable {
+    background-color: #ff9e9e;
+    border-color: #ff6b6b;
+}
+
+/* Make dragging interactions smoother */
+.cell:active {
+    transform: translateY(0);
+}
+
+.available {
+    background-color: #9eff9e;
+}
+
+.maybe {
+    background-color: #fff89e;
+}
+
+.unavailable {
+    background-color: #ff9e9e;
+}

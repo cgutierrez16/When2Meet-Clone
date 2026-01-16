@@ -1,0 +1,48 @@
+{% extends "shared/layout.html" %}
+{% block maincontent %}
+
+<br><br>
+<div class="signup-form-div">
+
+    <h2 class="signup-title">Create Your Account</h2>
+
+    {% if signup_error %}
+        <div class="signup-error">
+            {{ signup_error }}
+        </div>
+    {% endif %}
+
+    <form action="{{ url_for('processsignup') }}" method="POST">
+
+        <div class="signup-form-group">
+            <label>Email:</label>
+            <input 
+                name="email" 
+                type="email" 
+                class="signup-input"
+                required 
+                value="{{ email if email else '' }}"
+            >
+        </div>
+
+        <div class="signup-form-group">
+            <label>Password:</label>
+            <input 
+                name="password" 
+                type="password" 
+                class="signup-input"
+                required
+            >
+        </div>
+
+        <button class="signup-button btn btn-primary" type="submit">
+            Sign Up
+        </button>
+    </form>
+
+    <a class="signup-link" href="{{ url_for('login') }}">
+        Already have an account? Log in
+    </a>
+</div>
+
+{% endblock %}

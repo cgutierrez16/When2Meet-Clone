@@ -1,0 +1,27 @@
+{% extends 'shared/layout.html' %}
+{% block maincontent %}
+
+<div class="home-container">
+  {% if user != "Unknown" %}
+    <h1>Welcome, {{ user }}!</h1>
+    <p>Please choose an option:</p>
+
+    <div class="home-buttons">
+      <a href="/event/create" class="btn btn-primary">Create a New Event</a>
+      <a href="/event/join" class="btn btn-outline-primary">Join an Existing Event</a>
+      <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+
+  {% else %}
+    <h1>Welcome to Where2Meet Clone</h1>
+    <p>Please create an account or log in to continue.</p>
+
+    <div class="home-buttons">
+      <a href="/signup" class="btn btn-primary">Sign Up</a>
+      <a href="/login" class="btn btn-outline-primary">Log In</a>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}
+

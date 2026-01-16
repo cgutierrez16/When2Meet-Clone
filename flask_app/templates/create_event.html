@@ -1,0 +1,35 @@
+{% extends 'shared/layout.html' %}
+{% block maincontent %}
+
+<br><br>
+<div class="event-form-div">
+
+    <h2 class="event-title">Create a New Event</h2>
+
+    <form action="/event/create" method="POST">
+
+        <label class="event-label">Event Name:</label>
+        <input type="text" name="event_name" class="event-input" required>
+
+        <label class="event-label">Start Date:</label>
+        <input type="date" name="start_date" class="event-input" required>
+
+        <label class="event-label">End Date:</label>
+        <input type="date" name="end_date" class="event-input" required>
+
+        <label class="event-label">Daily Start Time:</label>
+        <input type="time" name="start_time" class="event-input" required>
+
+        <label class="event-label">Daily End Time:</label>
+        <input type="time" name="end_time" class="event-input" required>
+
+        <label class="event-label">Invitee Emails (comma separated):</label>
+        <textarea name="invitees" class="event-textarea" rows="3"></textarea>
+
+        <button type="submit" class="btn btn-success event-button">
+            Create Event
+        </button>
+    </form>
+</div>
+
+{% endblock %}

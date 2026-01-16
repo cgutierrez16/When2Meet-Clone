@@ -1,0 +1,31 @@
+{% extends "shared/layout.html" %}
+{% block maincontent %}
+
+<div class="invited-container">
+
+    <h2 class="invited-title">Your Invited Events</h2>
+
+    {% if events|length == 0 %}
+        <div class="empty-state">
+            <p>You have no event invitations.</p>
+        </div>
+    {% else %}
+        <div class="events-list">
+            {% for e in events %}
+            <div class="event-card">
+                <h3 class="event-name">{{ e.name }}</h3>
+
+                <p class="event-detail"><strong>Creator:</strong> {{ e.creator }}</p>
+                <p class="event-detail">
+                    <strong>Dates:</strong> {{ e.start_date }} → {{ e.end_date }}
+                </p>
+
+                <a href="/event/{{ e.event_id }}" class="btn event-button">Open Event</a>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

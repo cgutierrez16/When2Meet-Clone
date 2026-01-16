@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Where2Meet</title>
+
+    <!-- stylesheets -->
+    {% block stylesheets %}
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='main/css/main.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='main/css/event.css') }}"
+    />
+    {% endblock %}
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='main/css/navbar.css') }}"
+    />
+    <link
+      rel="shortcut icon"
+      href="{{ url_for('static', filename='main/images/favicon.ico') }}"
+    />
+    {% block extracss %}{% endblock %}
+  </head>
+
+  <body class="bg-light">
+    <article class="container py-4">
+      <!-- Main Content -->
+      <main>{% block maincontent %}{% endblock %}</main>
+    </article>
+
+    <!-- main JS -->
+    <script
+      src="{{ url_for('static', filename='main/js/main.js') }}"
+      defer
+    ></script>
+
+    <!-- extra JS -->
+    {% block extrajs %}{% endblock %}
+  </body>
+</html>

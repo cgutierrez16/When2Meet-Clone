@@ -1,0 +1,83 @@
+{% extends "shared/layout.html" %} {% block maincontent %}
+
+<a href="/" class="home-link">← Back to Home</a>
+<h1 class="event-title">{{ event.name }}</h1>
+<h3 class="event-dates">
+  {{ event.start_date.strftime("%B %d, %Y") }} – {{ event.end_date.strftime("%B
+  %d, %Y") }}
+</h3>
+
+<div class="best-time-section">
+  <h3>Best Time to Meet</h3>
+  {% if best_slot_date %}
+  <p>{{ best_slot_start }} – {{ best_slot_end }}</p>
+  {% if best_slot_note %}
+  <p>{{ best_slot_note }}</p>
+  {% endif %} {% else %}
+  <p>No availability submitted yet</p>
+  {% endif %}
+</div>
+
+<!-- Mode Selector -->
+<div class="mode-select-container">
+  <label><strong>Availability Mode:</strong></label>
+  <select id="mode" class="form-select" aria-label="Availability mode">
+    <option value="available">Available</option>
+    <option value="maybe">Maybe</option>
+    <option value="unavailable">Unavailable</option>
+  </select>
+  <span
+    id="mode-indicator"
+    class="mode-indicator available"
+    aria-hidden="true"
+  ></span>
+</div>
+
+<h3 class="availability-header">Availability</h3>
+
+<div
+  class="grid"
+  id="grid"
+  data-days="{{ days|length }}"
+  data-event-id="{{ event.event_id }}"
+  style="--days: {{ days|length }};"
+>
+  <!-- Top-left empty corner -->
+  <div class="corner header"><!-- intentionally empty --></div>
+
+  <!-- Header: Dates -->
+  {% for d in days %}
+  <div class="header"><strong>{{ d.strftime("%b %d") }}</strong></div>
+  {% endfor %}
+
+  <!-- For each time row -->
+  {% for s in slots %}
+  <!-- Time label -->
+  {% set hour = s.split(':')[0] | int %} {% set min = s.split(':')[1] %} {% set
+  ampm = "AM" if hour < 12 else "PM" %} {% set hour12 = 12 if hour == 0 else
+  (hour - 12 if hour > 12 else hour) %}
+
+  <div class="time-label">
+    <strong>{{ "%d:%s %s" % (hour12, min, ampm) }}</strong>
+  </div>
+
+  <!-- One cell per date (format date as ISO) -->
+  {% for d in days %}
+  <div
+    class="cell"
+    data-date="{{ d.strftime('%Y-%m-%d') }}"
+    data-time="{{ s }}"
+    role="button"
+    aria-pressed="false"
+    tabindex="0"
+  ></div>
+  {% endfor %} {% endfor %}
+</div>
+
+<script id="saved-availability" type="application/json">
+  {{ availability | tojson }}
+</script>
+
+<!-- page-specific assets are loaded via shared layout -->
+
+{% endblock %}
